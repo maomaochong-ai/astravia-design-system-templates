@@ -4,11 +4,17 @@
 	"slug": "wax-coat",
 	"name": "Wax Coat",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 75,
 	"category": "material",
 	"vibe": "light",
-	"tags": ["tactile", "plaster", "wax", "editorial", "light"],
+	"tags": [
+		"tactile",
+		"plaster",
+		"wax",
+		"editorial",
+		"light"
+	],
 	"blurb": "A materials-index plate on cool paper: one large mineral swatch with visible tooth and a matte wax coat along its foot, a serif finish name, and a short specification in the margin. Tactile and editorial, with no stone-gallery emptiness, no frosted glass, and no candy clay.",
 	"tagline": {
 		"en": "Mineral tooth, one wax coat",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

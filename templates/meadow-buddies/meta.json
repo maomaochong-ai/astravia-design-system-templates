@@ -3,11 +3,18 @@
 	"kind": "design-system",
 	"slug": "meadow-buddies",
 	"name": "Meadow Buddies",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 45,
 	"category": "playful",
 	"vibe": "light",
-	"tags": ["playful", "mobile", "fitness", "sage", "illustrated", "light"],
+	"tags": [
+		"playful",
+		"mobile",
+		"fitness",
+		"sage",
+		"illustrated",
+		"light"
+	],
 	"blurb": "A gentle, gamified fitness companion: sage landscapes, apricot activity cards, cocoa controls, rounded white sheets and hand-drawn woodland buddies.",
 	"tagline": {
 		"en": "Little steps, woodland friends",
@@ -22,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-08-31"
 }

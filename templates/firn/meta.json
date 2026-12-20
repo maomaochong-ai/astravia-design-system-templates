@@ -4,11 +4,17 @@
 	"slug": "firn",
 	"name": "Firn",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 108,
 	"category": "cold",
 	"vibe": "light",
-	"tags": ["cold", "mineral", "glacier", "grotesque", "light"],
+	"tags": [
+		"cold",
+		"mineral",
+		"glacier",
+		"grotesque",
+		"light"
+	],
 	"blurb": "A glacial-water allocation: pale ice paper, three vertical cores in flat mineral steps, a grotesque source name, and one steel line over a ledger. Subzero and still, with no frost blur, no bubbles, and no sky.",
 	"tagline": {
 		"en": "Three cores, one steel line",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-11-01"
 }

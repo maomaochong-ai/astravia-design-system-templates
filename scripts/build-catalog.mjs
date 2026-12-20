@@ -45,6 +45,20 @@ const TEXT_EXTENSIONS = new Set(["md", "css", "html", "htm", "txt", "json", "svg
 /** 单个文本资源的内联上限：超过就退化成按需下载，别把清单撑爆。 */
 const MAX_INLINE_BYTES = 256 * 1024;
 
+/**
+ * 客户端 remote-catalog.ts 的 MAX_SPEC_BYTES（64KiB）按 JS 字符串长度比较。
+ * 超限的内联文本会被静默丢弃，预览和规范都不会出现，所以这里直接失败。
+ */
+const MAX_INLINE_JS_CHARS = 64 * 1024;
+
+/**
+ * 封面（assets.cover）：客户端风格墙上每张卡的静态缩略图。
+ * 只校验已声明的封面；brands 系条目暂无 cover.webp，不强制要求。
+ */
+const COVER_EXTENSION = ".webp";
+const COVER_MAX_BYTES = 150 * 1024;
+const COVER_MIN_WIDTH = 640;
+
 const errors = [];
 const fail = (slug, message) => errors.push(`${slug}: ${message}`);
 
@@ -151,6 +165,12 @@ function buildResources(slug, roles) {
 			: undefined;
 		const textBytes = text === undefined ? undefined : Buffer.byteLength(text, "utf8");
 		const inline = textBytes !== undefined && textBytes <= MAX_INLINE_BYTES;
+		if (inline && text.length > MAX_INLINE_JS_CHARS) {
+			fail(
+				slug,
+				`资源 ${rel} 将作为文本内联进清单，但 JS 字符串长度为 ${text.length}，超过客户端上限 ${MAX_INLINE_JS_CHARS}。客户端按字符串长度比较，超限的内联文本会被静默丢弃`,
+			);
+		}
 		const bytes = inline ? textBytes : rawBytes;
 		resources.push({
 			path: rel,
@@ -204,6 +224,55 @@ function validateDemo(slug, meta) {
 		if (pattern.test(html)) {
 			fail(slug, `demo 不允许${label}：预览必须离线自足，样式与图片请内联`);
 		}
+	}
+}
+
+/**
+ * 读 webp 的像素尺寸：只解析文件头，不解码。三种容器都要认——lossy（VP8）、
+ * lossless（VP8L）和扩展格式（VP8X）。不是 webp 或头部不完整返回 null。
+ */
+function readWebpSize(buffer) {
+	if (buffer.length < 30) return null;
+	if (buffer.toString("ascii", 0, 4) !== "RIFF" || buffer.toString("ascii", 8, 12) !== "WEBP") return null;
+	const chunk = buffer.toString("ascii", 12, 16);
+	if (chunk === "VP8 ") {
+		if (buffer[23] !== 0x9d || buffer[24] !== 0x01 || buffer[25] !== 0x2a) return null;
+		return { width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff };
+	}
+	if (chunk === "VP8L") {
+		if (buffer[20] !== 0x2f) return null;
+		const bits = buffer.readUInt32LE(21);
+		return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+	}
+	if (chunk === "VP8X") {
+		return { width: buffer.readUIntLE(24, 3) + 1, height: buffer.readUIntLE(27, 3) + 1 };
+	}
+	return null;
+}
+
+function validateCover(slug, meta) {
+	const rel = meta.assets?.cover;
+	if (typeof rel !== "string") return;
+	if (!rel.toLowerCase().endsWith(COVER_EXTENSION)) {
+		fail(slug, `cover 必须是 ${COVER_EXTENSION} 文件`);
+		return;
+	}
+	const coverPath = join(TEMPLATES_DIR, slug, rel);
+	if (!existsSync(coverPath)) return;
+	const bytes = readFileSync(coverPath);
+	if (bytes.length > COVER_MAX_BYTES) {
+		fail(slug, `cover 体积 ${Math.round(bytes.length / 1024)}KB，超过上限 ${COVER_MAX_BYTES / 1024}KB：它是缩略图，不是原图`);
+	}
+	const size = readWebpSize(bytes);
+	if (!size) {
+		fail(slug, "cover 不是有效的 webp 文件");
+		return;
+	}
+	if (size.width < COVER_MIN_WIDTH) {
+		fail(slug, `cover 宽度 ${size.width}px 太小，至少 ${COVER_MIN_WIDTH}px（高分屏下卡片会糊）`);
+	}
+	if (Math.abs(size.width * 3 - size.height * 4) > 4) {
+		fail(slug, `cover 必须是 4:3（当前 ${size.width}×${size.height}）：卡片封面区是 4:3，别的比例会被裁切`);
 	}
 }
 
@@ -272,6 +341,7 @@ function validateEntry(slug, meta) {
 	validateSpec(slug, meta);
 	validateTheme(slug, meta);
 	validateDemo(slug, meta);
+	validateCover(slug, meta);
 
 	if (assets === null) return null;
 	return {

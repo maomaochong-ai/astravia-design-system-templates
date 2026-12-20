@@ -4,11 +4,17 @@
 	"slug": "pixel-pocket",
 	"name": "Pixel Pocket",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 25,
 	"category": "playful",
 	"vibe": "dark",
-	"tags": ["pixel", "playful", "grid", "dark", "game"],
+	"tags": [
+		"pixel",
+		"playful",
+		"grid",
+		"dark",
+		"game"
+	],
 	"blurb": "A pocket inventory on a 4px grid: flat blocks, stepped corners, and a small bright palette. Pixel structure without desktop chrome.",
 	"tagline": {
 		"en": "A pocket inventory on a 4px grid",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

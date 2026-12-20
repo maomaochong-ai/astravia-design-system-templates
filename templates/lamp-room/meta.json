@@ -4,11 +4,17 @@
 	"slug": "lamp-room",
 	"name": "Lamp Room",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 55,
 	"category": "editorial",
 	"vibe": "dark",
-	"tags": ["editorial", "dark", "library", "academia", "serif"],
+	"tags": [
+		"editorial",
+		"dark",
+		"library",
+		"academia",
+		"serif"
+	],
 	"blurb": "A night library hold desk: oxblood dark, candle amber, and dyed book spines. Scholarly dark, not a cream essay page.",
 	"tagline": {
 		"en": "Candlelight on a night library",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

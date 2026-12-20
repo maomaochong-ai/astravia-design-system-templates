@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"kind": "design-system",
+	"slug": "phosphor-dither",
+	"name": "Phosphor Dither",
+	"author": "vetta",
+	"version": "1.0.0",
+	"order": 185,
+	"category": "dev",
+	"vibe": "dark",
+	"tags": ["dither", "bayer", "crt", "green", "release", "changelog", "metrics", "dark"],
+	"blurb": "A release card on a CRT at rest: near-black ground with a canvas dot grid, phosphor-green Bayer cells rising from the bottom edge, the version and headline multipliers drawn huge in cells, struck grey before values, and a paper half where the changes are read. Square cells, square corners, one green.",
+	"tagline": {
+		"en": "Phosphor-green Bayer cells for release notes and benchmarks",
+		"zh": "荧光绿抖动像素，适合发布公告与性能报告"
+	},
+	"license": "MIT",
+	"origin": {
+		"type": "curated",
+		"note": "Original system by Vetta, distilled from the Vetta 0.6.47 release card made in Vetta's design canvas; the figures are that release's measured canvas benchmarks. The ordered-dither look follows Bayer's 4x4 matrix and the dither-kit idea of dithered chart washes; no third-party code or images. The mascot is the Vetta blob. The demo embeds subsets of Archivo and Departure Mono, both under the SIL Open Font License 1.1."
+	},
+	"assets": {
+		"spec": "DESIGN.md",
+		"theme": "theme.css",
+		"demo": "demo.html",
+		"cover": "cover.webp"
+	},
+	"collectedAt": "2026-12-10"
+}

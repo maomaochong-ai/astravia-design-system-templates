@@ -7,12 +7,12 @@ Astravia 桌面端「设计」工作台的设计体系模板库。桌面端插�
 > 本项目由两个上游仓库整合而来：
 >
 > - **[vetta-design-templates](https://github.com/openvetta/vetta-design-templates)**（MIT）——
->   仓库机制（目录结构、`meta.json` 契约、`scripts/build-catalog.mjs` 校验、CI）与 44 条设计体系模板。
+>   仓库机制（目录结构、`meta.json` 契约、`scripts/build-catalog.mjs` 校验、CI）与 62 条设计体系模板。
 > - **[brands-design-md](https://github.com/ricocc/brands-design-md.git)** —— 69 个品牌的设计参考
 >   （`DESIGN.md` / `theme.css` / `tokens.json` / `preview.html` / 封面截图），经
 >   `scripts/convert-brands.mjs` 转换为本仓库条目格式并入。
 >
-> 条目合计 **102 个**：44 条（继承 vetta，含 2026-11 同步的 19 条）+ 58 条（brands），
+> 条目合计 **120 个**：62 条（继承 vetta，含 2026-11 同步的 19 条与 2026-12 同步的 18 条）+ 58 条（brands），
 > 另有 11 个重叠品牌（airbnb / apple / duolingo / figma / linear / notion / shopify / slack /
 > spotify / stripe / vercel）以 vetta 版本为准。
 
@@ -25,6 +25,7 @@ templates/<slug>/
   DESIGN.md                      # the spec the agent reads
   theme.css                      # design tokens (required for design-system)
   demo.html                      # offline preview, rendered in a sandboxed iframe
+  cover.webp                     # style-wall card thumbnail (4:3 webp, generated from demo.html)
   tokens.json                    # optional — structured design tokens
   variables.css                  # optional — raw CSS custom properties
   cover_*.webp / favicon.*       # optional — binary resources (fetched on demand)
@@ -34,7 +35,7 @@ scripts/convert-brands.mjs       # one-off converter for brands-design-md → te
 ```
 
 条目目录里除 `meta.json` 外的所有文件都是这套风格的资源：文本（≤256KB）内联进目录清单，
-其余按二进制处理、用户选中后再按需下载。`assets` 只标注**角色**（spec / theme / demo）。
+其余按二进制处理、用户选中后再按需下载。`assets` 只标注**角色**（spec / theme / demo / cover）。
 
 ## Entry kinds
 
@@ -44,7 +45,7 @@ scripts/convert-brands.mjs       # one-off converter for brands-design-md → te
 | `reference` | `spec` | material the agent consults while designing |
 | `remixable` | `package` | a finished design copied into a new project |
 
-当前 102 个条目全部为 `design-system`。
+当前 120 个条目全部为 `design-system`。
 
 ## Working in this repository
 
@@ -92,6 +93,43 @@ brands 系条目注明来自 [brands-design-md](https://github.com/ricocc/brands
 本仓库只存提炼后的规范文字与自己生成的预览，不存第三方抓取素材或品牌资源文件。
 
 ## 上游同步记录
+
+### 2026-12-20 — vetta-design-templates
+
+同步上游 2026-11-13 至 2026-12-10 的 23 个 commit：
+
+- **新增 18 条设计体系**（`DESIGN.md` / `theme.css` / `demo.html` / `cover.webp` 原样收录）：
+
+| slug | 名称 | 形态 | `order` |
+| --- | --- | --- | --- |
+| soft-3d | Soft 3D | light / playful | 89 |
+| ios-liquid-glass | Liquid Glass | light / consumer | 122 |
+| brick-stage | Brick Stage | dark / playful | 127 |
+| diffuse-gradient | Diffuse Gradient | light / atmosphere | 158 |
+| anti-grid-brutalism | Anti-Grid Brutalism | light / brutalist | 161 |
+| swiss-grid | Swiss Grid | light / editorial | 162 |
+| bento-grid | Bento Grid | light / product | 163 |
+| kinetic-type | Kinetic Type | light / type | 164 |
+| synthwave-grid | Synthwave Grid | dark / outrun | 165 |
+| memphis-pop | Memphis Pop | light / playful | 166 |
+| cyber-hud | Cyber HUD | dark / dev | 167 |
+| hardware-tactile | Hardware Tactile | light / instrument | 168 |
+| acid-lime | Acid Lime | dark / product | 169 |
+| minakari-enamel | Minakari Enamel | dark / enamel | 171 |
+| phosphor-dither | Phosphor Dither | dark / dev | 185 |
+| bauhaus-polka | Bauhaus Polka Dot | light / social | 212 |
+| interchange | Interchange | light / transit | 220 |
+| dither-plate | Dither Plate | light / poster | 228 |
+
+`bauhaus-polka` / `interchange` / `dither-plate` 的上游 order（220 / 230 / 240）与本仓库
+brands 条目的 230–800 冲突，已改排到 212 / 220 / 228，保持相对顺序与亮暗交错。
+
+- **迭代 44 条已有 vetta 体系**：补齐上游预渲染的 `cover.webp`（4:3 风格墙缩略图），
+  `meta.json` 声明 `assets.cover` 并按上游 bump 版本号（44 条全部 1.x.0 → 1.x.1）。
+- 同步 `scripts/build-covers.mjs` / `scripts/cover-meta.mjs`（路径改为 `.astravia`）与
+  `scripts/build-catalog.mjs` 的 64KiB 内联文本上限、封面 webp 4:3/体积校验。
+- 清单重生成：102 → 120 个条目，`catalogVersion=2026.12.20-1`。
+
 
 ### 2026-11-08 — vetta-design-templates
 

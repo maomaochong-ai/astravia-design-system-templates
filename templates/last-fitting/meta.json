@@ -4,11 +4,17 @@
 	"slug": "last-fitting",
 	"name": "Last Fitting",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 145,
 	"category": "fashion",
 	"vibe": "dark",
-	"tags": ["fashion", "tailoring", "wool", "quiet", "dark"],
+	"tags": [
+		"fashion",
+		"tailoring",
+		"wool",
+		"quiet",
+		"dark"
+	],
 	"blurb": "A tailoring appointment on dark wool: ivory grotesque, cloth-colored rules, and three measurements. Tactile and exact, with no metal shine.",
 	"tagline": {
 		"en": "Ivory on wool, three quiet measures",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"kind": "design-system",
+	"slug": "brick-stage",
+	"name": "Brick Stage",
+	"author": "vetta",
+	"version": "1.0.1",
+	"order": 127,
+	"category": "playful",
+	"vibe": "dark",
+	"tags": ["pixel", "8-bit", "game", "platformer", "dark", "blue"],
+	"blurb": "A side-scroller title card for websites: a blue pixel brick wall with a sprite, coins and a gold floor on one half, a calm night sky with readable copy on the other. Bitmap faces for names, labels and numbers, a smooth sans for sentences.",
+	"tagline": {
+		"en": "A pixel platformer's title screen: loud stage, calm reading side",
+		"zh": "像素闯关游戏的标题画面：一半热闹关卡，一半清爽可读"
+	},
+	"license": "MIT",
+	"origin": {
+		"type": "curated",
+		"note": "Original system by Vetta, distilled from a Vetta release poster made in Vetta's design canvas. The sprite is the Vetta blob; bricks, coins and hearts are drawn for this system; no third-party game assets."
+	},
+	"assets": {
+		"spec": "DESIGN.md",
+		"theme": "theme.css",
+		"demo": "demo.html",
+		"cover": "cover.webp"
+	},
+	"collectedAt": "2026-11-30"
+}

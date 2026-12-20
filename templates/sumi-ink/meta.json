@@ -4,11 +4,17 @@
 	"slug": "sumi-ink",
 	"name": "Sumi Ink",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 35,
 	"category": "craft",
 	"vibe": "light",
-	"tags": ["craft", "ink", "wabi-sabi", "quiet", "light"],
+	"tags": [
+		"craft",
+		"ink",
+		"wabi-sabi",
+		"quiet",
+		"light"
+	],
 	"blurb": "A tea-room book: rice paper, sumi black, vast margin, and one cinnabar seal. Quiet on purpose, with no chrome to hide behind.",
 	"tagline": {
 		"en": "Rice paper, ink, one red seal",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

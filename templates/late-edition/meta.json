@@ -4,11 +4,17 @@
 	"slug": "late-edition",
 	"name": "Late Edition",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 42,
 	"category": "press",
 	"vibe": "light",
-	"tags": ["editorial", "newsprint", "serif", "columns", "light"],
+	"tags": [
+		"editorial",
+		"newsprint",
+		"serif",
+		"columns",
+		"light"
+	],
 	"blurb": "A city broadsheet that fills the sheet: warm newsprint, carbon ink, a tracked nameplate, and three ruled columns beside an inside index. Structured and anti-cute, with no blog card and no yellow highlight.",
 	"tagline": {
 		"en": "Carbon ink, three ruled columns",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-11-01"
 }

@@ -1,0 +1,57 @@
+/* Brick Stage — a side-scroller level screen. The left half is the stage:
+   a blue pixel brick wall, a sprite, coins and a gold floor. The right half is
+   the night sky the player reads. Hard pixels, opaque colour, zero radius.
+   Original system by Vetta. */
+@theme {
+	--color-primary: #f3f1ea;
+	--color-primary-foreground: #07080a;
+	--color-surface: #0b1030;
+	--color-surface-foreground: #f3f1ea;
+	--color-surface-raised: #141c52;
+	--color-muted: #9aa5d4;
+	--color-accent: #2f45f0;
+	--color-accent-foreground: #f3f1ea;
+	--color-danger: #e2343f;
+	--color-border: #f3f1ea;
+
+	/* Sprite blues: light, body, deep */
+	--color-blue-light: #7d8eff;
+	--color-blue-deep: #141e86;
+
+	/* Coin, floor and score */
+	--color-gold: #f5c531;
+	--color-gold-deep: #b07d12;
+	--color-ink: #07080a;
+
+	/* The brick wall: face, lit top edge, shaded bottom edge, mortar */
+	--color-wall: #1a2a80;
+	--color-wall-hi: #23379c;
+	--color-wall-lo: #15226c;
+	--color-mortar: #0f1747;
+	--color-star: #5a6fe0;
+
+	--radius-sm: 0px;
+	--radius-md: 0px;
+	--radius-lg: 0px;
+	--radius-xl: 0px;
+	--radius-2xl: 0px;
+	--radius-full: 0px;
+
+	/* Hard offset steps in ink. Used under type that sits on the wall. */
+	--shadow-sm: 3px 3px 0 #07080a;
+	--shadow-md: 4px 4px 0 #07080a;
+	--shadow-lg: 8px 8px 0 #07080a;
+	--shadow-focus: 0 0 0 3px #0b1030, 0 0 0 6px #f5c531;
+
+	--pixel: 4px;
+	--cell-dither: 12px;
+	--brick-w: 64px;
+	--brick-h: 32px;
+
+	--font-game: "Press Start 2P", ui-monospace, "Cascadia Mono", Menlo, monospace;
+	--font-pixel: "Fusion Pixel 12px Proportional SC", "Press Start 2P", "PingFang SC", "Microsoft YaHei", monospace;
+	--font-body: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+	--duration-step: 80ms;
+	--ease-step: steps(2, end);
+}

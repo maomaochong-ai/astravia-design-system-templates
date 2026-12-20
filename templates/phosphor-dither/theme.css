@@ -1,0 +1,73 @@
+/* Phosphor Dither — a release card on a CRT at rest. One loud half: near-black
+   ground, phosphor-green Bayer cells, huge extended numerals. One quiet half:
+   a sheet of paper to read. Square cells, square corners.
+   Original system by Vetta. */
+@theme {
+	--color-primary: #96ffb4;
+	--color-primary-foreground: #070908;
+	--color-surface: #070908;
+	--color-surface-foreground: #eef2ec;
+	--color-surface-raised: #0e120f;
+	--color-muted: #7d877f;
+	--color-accent: #28d26e;
+	--color-accent-foreground: #070908;
+	--color-danger: #ff7a5c;
+	--color-border: #1f2721;
+
+	/* The green: bright line / lit cell, fill, deep shadow cell */
+	--color-phosphor: #96ffb4;
+	--color-go: #28d26e;
+	--color-go-deep: #0d3a20;
+
+	/* "Before" is dead grey: struck values, stutter spikes, the old shell */
+	--color-was: #5c5c64;
+	--color-was-text: #8c8c96;
+
+	/* The reading sheet */
+	--color-paper: #e7ebe3;
+	--color-ink: #0c100d;
+	--color-ink-soft: #4a524c;
+	--color-ink-go: #0b7a3b;
+	--color-ink-new: #1f56c7;
+	--color-ink-fix: #b5471b;
+
+	/* Tag lights on the dark half */
+	--color-tag-new: #4f9bff;
+	--color-tag-fix: #ff8a4c;
+
+	/* Canvas selection chrome, and the mascot's blues */
+	--color-select: #4f9bff;
+	--color-blob: #2f78ee;
+	--color-blob-light: #8cc4ff;
+	--color-blob-deep: #14348f;
+
+	--radius-sm: 0px;
+	--radius-md: 0px;
+	--radius-lg: 0px;
+	--radius-xl: 0px;
+	--radius-2xl: 0px;
+	--radius-full: 0px;
+
+	/* Light comes from the cells. The only soft edge is a green bloom on the
+	   numerals and the mascot. */
+	--shadow-sm: none;
+	--shadow-md: none;
+	--shadow-lg: none;
+	--shadow-glow: 0 0 18px rgba(40, 210, 110, 0.55);
+	--shadow-focus: 0 0 0 2px #070908, 0 0 0 4px #96ffb4;
+
+	/* Dither cell sizes: fine for figures, standard for scenes, coarse for the seam */
+	--cell-fine: 3px;
+	--cell: 4px;
+	--cell-wash: 5px;
+	--cell-seam: 8px;
+
+	/* Display: Archivo Variable (@fontsource-variable/archivo, import wdth.css), set expanded */
+	--font-display: "Archivo Variable", "Archivo", "Arial Black", "PingFang SC", "Microsoft YaHei", sans-serif;
+	--font-sans: "Archivo Variable", "Archivo", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+	/* Labels and instrument readouts: Departure Mono (@fontsource/departure-mono) */
+	--font-mono: "Departure Mono", ui-monospace, "Cascadia Mono", Menlo, "PingFang SC", monospace;
+
+	--duration-ui: 120ms;
+	--ease-ui: steps(3, end);
+}

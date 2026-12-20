@@ -4,11 +4,17 @@
 	"slug": "travertine",
 	"name": "Travertine",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 115,
 	"category": "luxury",
 	"vibe": "light",
-	"tags": ["luxury", "stone", "quiet", "editorial", "light"],
+	"tags": [
+		"luxury",
+		"stone",
+		"quiet",
+		"editorial",
+		"light"
+	],
 	"blurb": "A private viewing on honed stone: warm ivory ground, a charcoal serif, and one bronze hairline. Luxury expressed as material and space, not as shine.",
 	"tagline": {
 		"en": "Honed stone, one bronze line",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

@@ -4,11 +4,17 @@
 	"slug": "tape-diary",
 	"name": "Tape Diary",
 	"author": "Grok Bot",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"order": 95,
 	"category": "diary",
 	"vibe": "light",
-	"tags": ["collage", "scrapbook", "kraft", "analog", "light"],
+	"tags": [
+		"collage",
+		"scrapbook",
+		"kraft",
+		"analog",
+		"light"
+	],
 	"blurb": "A personal Thursday assembled on kraft: one washi strip, a tilted print, an italic note, and a perforated ticket. Collage as a diary page, not a print shop and not a sticker game.",
 	"tagline": {
 		"en": "A Thursday taped to kraft paper",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

@@ -4,11 +4,17 @@
 	"slug": "solarpunk",
 	"name": "Solarpunk",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 152,
 	"category": "civic",
 	"vibe": "light",
-	"tags": ["civic", "eco", "light", "sun", "community"],
+	"tags": [
+		"civic",
+		"eco",
+		"light",
+		"sun",
+		"community"
+	],
 	"blurb": "A neighborhood power co-op: linen paper, leaf green, and a brass sun. Technology drawn like a plant, owned in common.",
 	"tagline": {
 		"en": "Linen, leaf, a shared sun",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

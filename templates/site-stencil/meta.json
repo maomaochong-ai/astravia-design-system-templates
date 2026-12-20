@@ -4,11 +4,17 @@
 	"slug": "site-stencil",
 	"name": "Site Stencil",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 15,
 	"category": "industrial",
 	"vibe": "light",
-	"tags": ["industrial", "utilitarian", "stencil", "hazard", "light"],
+	"tags": [
+		"industrial",
+		"utilitarian",
+		"stencil",
+		"hazard",
+		"light"
+	],
 	"blurb": "A site-office board: concrete ground, one hazard yellow, black stencil type, and diagonal caution stripes. Function is the decoration.",
 	"tagline": {
 		"en": "Concrete, hazard yellow, stencil type",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

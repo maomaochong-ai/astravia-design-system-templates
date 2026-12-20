@@ -4,11 +4,17 @@
 	"slug": "meridian",
 	"name": "Meridian",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 33,
 	"category": "observatory",
 	"vibe": "dark",
-	"tags": ["celestial", "catalog", "mono", "grid", "dark"],
+	"tags": [
+		"celestial",
+		"catalog",
+		"mono",
+		"grid",
+		"dark"
+	],
 	"blurb": "An observatory transit sheet: blue-black field, a ruled graticule, one cold meridian, and a magnitude table that fills the frame. Celestial appetite held to a catalog, with no chrome orb, no alien, and no letterbox.",
 	"tagline": {
 		"en": "One meridian, a full hour",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-11-02"
 }

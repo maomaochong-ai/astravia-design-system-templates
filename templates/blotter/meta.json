@@ -4,11 +4,17 @@
 	"slug": "blotter",
 	"name": "Blotter",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 148,
 	"category": "scent",
 	"vibe": "light",
-	"tags": ["scent", "paper", "formula", "tactile", "light"],
+	"tags": [
+		"scent",
+		"paper",
+		"formula",
+		"tactile",
+		"light"
+	],
 	"blurb": "A perfume formula on three blotter strata: pale top, rose heart, resin base, and a percentage ledger that sums to the whole. Scent made as paper and type, with no bottle, no flower, and no gummy translucency.",
 	"tagline": {
 		"en": "Three papers, one formula",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-11-02"
 }

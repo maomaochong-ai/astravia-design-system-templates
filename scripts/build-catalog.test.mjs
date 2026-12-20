@@ -65,7 +65,9 @@ test("LF and CRLF checkouts produce identical catalogs and UTF-8 byte counts", t
 
 test("inline boundary is stable while binary downloads retain their original byte counts", t => {
 	const f = fixture(t);
-	f.files["limit.txt"] = "x\n".repeat(INLINE_LIMIT / 2);
+	// ASCII at the 256KB byte cap is past the client JS-string cap, so the inline
+	// side stops at 65536 characters. Bytes over 256KB still fall back to binary.
+	f.files["limit.txt"] = "字\n".repeat(32 * 1024);
 	f.files["large.txt"] = "x\n".repeat(INLINE_LIMIT / 2 + 1);
 	f.write("\r\n");
 	const imageBytes = Buffer.from([0x89, 0x50, 0x0d, 0x0a, 0xff, 0x00]);
@@ -74,7 +76,8 @@ test("inline boundary is stable while binary downloads retain their original byt
 	const resources = JSON.parse(f.catalogText()).templates[0].resources;
 	const limit = resources.find(r => r.path === "limit.txt");
 	assert.equal(limit.encoding, "text");
-	assert.equal(limit.bytes, INLINE_LIMIT);
+	assert.equal(limit.content.length, 64 * 1024);
+	assert.equal(limit.bytes, Buffer.byteLength(limit.content, "utf8"));
 	assert.equal(limit.content, f.files["limit.txt"]);
 	const large = resources.find(r => r.path === "large.txt");
 	assert.equal(large.encoding, "binary");

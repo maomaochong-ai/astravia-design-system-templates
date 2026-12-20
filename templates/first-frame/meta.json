@@ -4,11 +4,17 @@
 	"slug": "first-frame",
 	"name": "First Frame",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 72,
 	"category": "cinema",
 	"vibe": "dark",
-	"tags": ["cinema", "serif", "grain", "dark", "title"],
+	"tags": [
+		"cinema",
+		"serif",
+		"grain",
+		"dark",
+		"title"
+	],
 	"blurb": "A film title held in the gate: warm black, an ivory serif name, fine grain, a cast column, and a timed scene list between letterbox bars. Intimate and full, with no play button and no gold fan.",
 	"tagline": {
 		"en": "A title held in the gate",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-11-01"
 }

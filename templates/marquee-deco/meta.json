@@ -4,11 +4,17 @@
 	"slug": "marquee-deco",
 	"name": "Marquee Deco",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 135,
 	"category": "evening",
 	"vibe": "dark",
-	"tags": ["deco", "gold", "geometry", "dark", "evening"],
+	"tags": [
+		"deco",
+		"gold",
+		"geometry",
+		"dark",
+		"evening"
+	],
 	"blurb": "A supper-club night bill: black lacquer, one gold, a sunburst around a stepped frame, and a fan of rays over tracked capitals. Geometric glamour with no quiet stone and no Bauhaus primaries.",
 	"tagline": {
 		"en": "Gold fan on black lacquer",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

@@ -4,11 +4,17 @@
 	"slug": "field-drawer",
 	"name": "Field Drawer",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 82,
 	"category": "field",
 	"vibe": "light",
-	"tags": ["field", "khaki", "specimen", "utility", "light"],
+	"tags": [
+		"field",
+		"khaki",
+		"specimen",
+		"utility",
+		"light"
+	],
 	"blurb": "A museum field drawer: khaki board, eight material blocks seated in a recess, and a depth ledger beside them. Expedition utility held to a specimen tray, with no sky, no cartoon bone, and no hazard stripe.",
 	"tagline": {
 		"en": "Eight finds, seated in khaki",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-11-02"
 }

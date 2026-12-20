@@ -4,11 +4,17 @@
 	"slug": "y3k-chrome",
 	"name": "Y3K Chrome",
 	"author": "Grok Bot",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"order": 87,
 	"category": "future",
 	"vibe": "dark",
-	"tags": ["future", "chrome", "dark", "metal", "iridescent"],
+	"tags": [
+		"future",
+		"chrome",
+		"dark",
+		"metal",
+		"iridescent"
+	],
 	"blurb": "Liquid chrome in a void: silver metal type, one iridescent orb, and hairline specs. Hyperfuturism without glass blur.",
 	"tagline": {
 		"en": "Liquid chrome in a void",
@@ -23,7 +29,8 @@
 	"assets": {
 		"spec": "DESIGN.md",
 		"theme": "theme.css",
-		"demo": "demo.html"
+		"demo": "demo.html",
+		"cover": "cover.webp"
 	},
 	"collectedAt": "2026-10-31"
 }

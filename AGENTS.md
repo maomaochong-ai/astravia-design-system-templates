@@ -43,6 +43,7 @@ scripts/build-catalog.mjs
 
 文本（`.md` `.css` `.html` `.txt` `.json` `.svg` `.ts(x)` `.js(x)`）统一为 LF 换行，按
 UTF-8 字节计数，单个 ≤256KB 时直接内联进清单，避免 Windows 的 CRLF 检出导致清单漂移。
+其中 JS 字符串长度超过 65536 的文本不能内联：客户端会静默丢掉，清单校验直接失败。
 客户端一次请求拿到全部内联内容；其余按二进制处理，保留原始字节，只在清单里留地址，等用户真的
 选中这套风格再下载。所以截图放心加，但别放几十 MB 的东西。
 
@@ -72,11 +73,11 @@ UTF-8 字节计数，单个 ≤256KB 时直接内联进清单，避免 Windows �
 | `license` | 必填 |
 | `origin` | `{ type, upstream?, sourceUrl?, note? }`，`type` 为 `curated` 或 `collected` |
 | `collectedAt` | `YYYY-MM-DD` |
-| `assets` | **角色**声明，键只能是 `spec` / `theme` / `preview` / `package`；值是本目录内的相对路径。其余文件不必声明 |
+| `assets` | **角色**声明，键只能是 `spec` / `theme` / `demo` / `cover` / `preview` / `package`；值是本目录内的相对路径。其余文件不必声明 |
 
 各 kind 的必需资产：
 
-- `design-system`：`spec` + `theme`
+- `design-system`：`spec` + `theme`（有 `cover.webp` 时声明 `assets.cover`）
 - `reference`：`spec`
 - `remixable`：`package`
 
@@ -103,6 +104,17 @@ UTF-8 字节计数，单个 ≤256KB 时直接内联进清单，避免 Windows �
 - demo 会被客户端塞进**不给脚本执行权**的 sandbox iframe 作悬停预览，所以：
   **不许 `<script>`、不许外链样式表/图片、不许 `@import`**，样式和图片一律内联。
   build-catalog 会硬校验这几条。
+
+## 封面（cover.webp）
+
+风格墙卡片缩略图：由 `demo.html` 首屏预渲染成 4:3 的 webp（960×720，≤150KB），
+在 `meta.json` 的 `assets.cover` 声明。生成命令：
+
+```bash
+node scripts/build-covers.mjs <slug>
+```
+
+改了 `demo.html` 要重新生成封面并 bump 补丁版本，避免客户端继续用旧封面缓存。
 
 ## 顺序是有意义的
 

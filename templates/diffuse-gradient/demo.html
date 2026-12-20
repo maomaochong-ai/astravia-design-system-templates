@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira — Diffuse Gradient</title>
+<style>
+	/* theme.css tokens, inlined so this file opens alone. */
+	:root {
+		--color-primary: #5340c9;
+		--color-primary-foreground: #ffffff;
+		--color-surface: #f3eef6;
+		--color-surface-foreground: #221a33;
+		--color-surface-raised: #fffbfe;
+		--color-muted: #4c4560;
+		--color-accent: #0d6e58;
+		--color-danger: #b01f48;
+		--color-border: #e3dcec;
+		--color-blob-blush: #f3b4cf;
+		--color-blob-lilac: #c4b0f2;
+		--color-blob-peach: #f6c7a8;
+		--color-blob-mint: #b7e6d4;
+		--color-night: #0c0a10;
+		--color-night-foreground: #f7f2ea;
+		--color-night-muted: #d2c6bc;
+		--color-night-raised: #1a1622;
+		--color-glow-amber: #f0b15c;
+		--color-glow-mauve: #c9a0ff;
+		--color-night-positive: #8ee0c2;
+		--color-bezel: #e6dfed;
+		--color-bezel-deep: #cfc6db;
+		--color-bezel-night: #2c2830;
+		--color-bezel-night-deep: #100e14;
+		--blob-blush-x: 14%;
+		--blob-blush-y: 20%;
+		--blob-lilac-x: 88%;
+		--blob-lilac-y: 10%;
+		--blob-peach-x: 76%;
+		--blob-peach-y: 92%;
+		--blob-mint-x: 8%;
+		--blob-mint-y: 86%;
+		--blob-blur: 72px;
+		--blob-blur-mobile: 40px;
+		--glow-blur: 48px;
+		--frost-fill: rgb(255 251 254 / 0.70);
+		--frost-fill-strong: rgb(255 251 254 / 0.88);
+		--frost-border: rgb(255 255 255 / 0.74);
+		--frost-blur: 22px;
+		--frost-blur-mobile: 14px;
+		--frost-saturate: 140%;
+		--frost-fallback: #f8f4fb;
+		--frost-night: rgb(18 14 22 / 0.76);
+		--frost-night-border: rgb(255 255 255 / 0.16);
+		--frost-night-fallback: #1a1622;
+		--grain-opacity: 0.28;
+		--grain-opacity-night: 0.5;
+		--grain-size: 180px;
+		--grain-image: url("data:image/png;base64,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");
+		--mesh: radial-gradient(42% 42% at var(--blob-blush-x) var(--blob-blush-y), var(--color-blob-blush) 0%, transparent 70%),
+			radial-gradient(40% 40% at var(--blob-lilac-x) var(--blob-lilac-y), var(--color-blob-lilac) 0%, transparent 70%),
+			radial-gradient(38% 36% at var(--blob-peach-x) var(--blob-peach-y), var(--color-blob-peach) 0%, transparent 68%),
+			radial-gradient(36% 34% at var(--blob-mint-x) var(--blob-mint-y), var(--color-blob-mint) 0%, transparent 66%);
+		--mesh-compact: radial-gradient(62% 50% at 22% 28%, var(--color-blob-blush) 0%, transparent 70%),
+			radial-gradient(58% 48% at 96% 4%, var(--color-blob-lilac) 0%, transparent 72%);
+		--mesh-night: radial-gradient(ellipse 130% 78% at 50% 108%, var(--color-glow-amber) 0%, var(--color-glow-amber) 18%, var(--color-glow-mauve) 46%, transparent 74%);
+		--radius-sm: 12px;
+		--radius-md: 16px;
+		--radius-lg: 22px;
+		--radius-xl: 28px;
+		--radius-2xl: 36px;
+		--radius-full: 9999px;
+		--shadow-sm: 0 8px 22px rgb(48 28 72 / 0.06);
+		--shadow-md: 0 18px 44px rgb(48 28 72 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.82);
+		--shadow-lg: 0 28px 64px rgb(48 28 72 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.88);
+		--shadow-night: 0 16px 40px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.14);
+		--ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+		--duration-drift: 32s;
+		--duration-breath: 7s;
+		--duration-ui: 200ms;
+		--font: Inter, "Segoe UI", "Helvetica Neue", "Noto Sans", "Liberation Sans", sans-serif;
+	}
+
+	*, *::before, *::after { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--color-surface);
+		color: var(--color-surface-foreground);
+		font-family: var(--font);
+		font-size: 16px;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		overflow-x: hidden;
+	}
+	h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
+	button, input { font: inherit; color: inherit; }
+	button { cursor: pointer; border: 0; background: none; }
+	:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+	::selection { background: rgb(83 64 201 / 0.18); }
+	.num { font-variant-numeric: tabular-nums; }
+	.quiet { color: var(--color-muted); }
+
+	.field { position: relative; isolation: isolate; overflow: hidden; background: var(--color-surface); }
+	.blobs {
+		position: absolute; inset: -22%; z-index: 0; pointer-events: none;
+		background: var(--mesh);
+		filter: blur(var(--blob-blur));
+	}
+	.cover .blobs { animation: drift var(--duration-drift) var(--ease-soft) infinite alternate; }
+	.grain {
+		position: absolute; inset: 0; z-index: 4; pointer-events: none;
+		opacity: var(--grain-opacity);
+		background-image: var(--grain-image);
+		background-size: var(--grain-size) var(--grain-size);
+		mix-blend-mode: overlay;
+	}
+	.fade {
+		position: absolute; left: 0; right: 0; bottom: 0; height: 96px; z-index: 1; pointer-events: none;
+		background: linear-gradient(transparent, var(--color-surface));
+	}
+	.stage, .screen-body, .sample-card, .on-card, .studio-card { position: relative; z-index: 2; }
+
+	.frost {
+		background: var(--frost-fill);
+		border: 1px solid var(--frost-border);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-md);
+		backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
+		-webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
+	}
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+		gap: 48px;
+		align-items: center;
+		max-width: 1080px;
+		margin: 0 auto;
+		padding: 64px 40px 88px;
+	}
+	.mark { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; letter-spacing: -0.03em; }
+	.mark i {
+		width: 12px; height: 12px; border-radius: 50%;
+		background: radial-gradient(circle at 35% 35%, #fff, var(--color-blob-blush));
+	}
+	.eyebrow { margin-top: 28px; font-size: 13px; font-weight: 600; }
+	.cover h1 {
+		font-size: clamp(44px, 5.6vw, 76px);
+		font-weight: 700;
+		letter-spacing: -0.048em;
+		line-height: 0.92;
+		margin: 12px 0 14px;
+		text-wrap: balance;
+	}
+	.lede { font-size: 18px; line-height: 1.5; max-width: 36ch; }
+	.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+	.stack { flex-direction: column; }
+	.stack .pill, .sheet .pill { width: 100%; }
+	.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding: 0; list-style: none; }
+	.facts li {
+		min-height: 36px; display: inline-flex; align-items: center; padding: 0 12px;
+		border-radius: var(--radius-full);
+		background: var(--frost-fill-strong);
+		border: 1px solid var(--frost-border);
+		font-size: 13px; font-weight: 600;
+	}
+	.pill {
+		display: inline-flex; align-items: center; justify-content: center;
+		min-height: 48px; padding: 0 22px;
+		border-radius: var(--radius-full);
+		background: var(--color-primary);
+		color: var(--color-primary-foreground);
+		font-weight: 600; font-size: 15px; letter-spacing: -0.01em;
+		box-shadow: var(--shadow-sm);
+		transition: box-shadow var(--duration-ui) var(--ease-soft), transform var(--duration-ui) var(--ease-soft);
+	}
+	.pill-quiet {
+		background: var(--frost-fill-strong);
+		color: var(--color-surface-foreground);
+		border: 1px solid var(--frost-border);
+		backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
+		-webkit-backdrop-filter: blur(var(--frost-blur)) saturate(var(--frost-saturate));
+	}
+	.pill-danger { background: var(--color-danger); color: #ffffff; }
+	.pill:disabled { background: var(--color-border); color: var(--color-muted); box-shadow: none; cursor: not-allowed; }
+	.pill:active { transform: scale(0.98); }
+	.player { padding: 16px 16px 14px; border-radius: var(--radius-2xl); }
+	.navline { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 600; }
+	.iconbtn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+	.chip {
+		display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px;
+		border-radius: var(--radius-full);
+		background: var(--frost-fill-strong);
+		border: 1px solid var(--color-border);
+		font-size: 12px; font-weight: 600;
+	}
+	.chip-on { background: var(--color-primary); color: var(--color-primary-foreground); border-color: transparent; }
+	.breath {
+		width: 156px; height: 156px; margin: 6px auto 8px; border-radius: 50%; position: relative; flex-shrink: 0;
+		background:
+			radial-gradient(circle at 36% 32%, #ffffff 0%, rgb(255 255 255 / 0) 26%),
+			radial-gradient(circle at 50% 60%, #ffd4e6 0%, #f3a8c8 48%, #e4c6ff 100%);
+		box-shadow: 0 18px 40px rgb(214 140 176 / 0.32), inset 0 -16px 22px rgb(168 110 190 / 0.18);
+		animation: breathe var(--duration-breath) var(--ease-soft) infinite;
+	}
+	.breath.sm { width: 112px; height: 112px; }
+	.breath svg { position: absolute; left: 16%; right: 16%; top: 50%; width: 68%; height: 28px; transform: translateY(-50%); color: rgb(255 255 255 / 0.92); }
+	.player-kicker { text-align: center; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+	.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+	.transport .num { font-size: 12px; font-weight: 600; }
+	.wave { width: 100%; height: 28px; display: block; }
+	.controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 12px; }
+	.round {
+		width: 48px; height: 48px; border-radius: 50%;
+		background: var(--color-surface-raised);
+		border: 1px solid var(--color-border);
+		color: var(--color-surface-foreground);
+		display: grid; place-items: center;
+	}
+	.round.play {
+		width: 58px; height: 58px;
+		background: var(--color-primary);
+		color: var(--color-primary-foreground);
+		border: 0;
+	}
+
+	.wrap { max-width: 1040px; margin: 0 auto; padding: 56px 24px 88px; }
+	.section { margin-top: 72px; }
+	.section:first-child, .ask, .dock + .home { margin-top: 8px; }
+	.kicker {
+		color: var(--color-primary);
+		font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+	}
+	.section h2 {
+		margin-top: 6px;
+		font-size: clamp(28px, 4vw, 40px);
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+		text-wrap: balance;
+	}
+	.intro { margin-top: 10px; max-width: 64ch; color: var(--color-muted); font-size: 16px; line-height: 1.55; }
+
+	.swatches { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px; margin-top: 22px; }
+	.swatches i { display: block; height: 64px; border-radius: var(--radius-md); }
+	.swatches b { display: block; margin-top: 8px; font-size: 14px; }
+	.swatches span { display: block; color: var(--color-muted); font-size: 12px; line-height: 1.35; }
+
+	.split { display: grid; gap: 28px; margin-top: 22px; }
+	.sample { border-radius: var(--radius-xl); min-height: 260px; }
+	.sample .blobs, .cmp-on .blobs { filter: blur(34px); animation: none; }
+	.sample-card { margin: 52px 28px; padding: 20px 18px; display: grid; gap: 6px; }
+	.sample-card b, .on-card b { font-size: 22px; letter-spacing: -0.03em; }
+	.tokens { display: grid; grid-template-columns: 1fr; }
+	.tokens div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+	.tokens dt, .rate b { font-weight: 600; }
+	.tokens dd { margin: 0; color: var(--color-muted); text-align: right; }
+
+	.studio { border-radius: var(--radius-xl); margin-top: 18px; }
+	.studio .blobs { background: var(--mesh-compact); filter: blur(36px); animation: none; }
+	.studio-card { margin: 22px; padding: 18px; display: grid; gap: 16px; }
+	.fields { display: grid; gap: 14px; }
+	.lbl { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+	.inset {
+		width: 100%; height: 48px; border-radius: var(--radius-lg);
+		border: 1px solid var(--color-border);
+		background: var(--color-surface-raised);
+		color: var(--color-surface-foreground);
+		padding: 0 14px; font-size: 16px;
+	}
+	.inset::placeholder { color: var(--color-muted); opacity: 1; }
+	.inset[aria-invalid="true"] { border-color: var(--color-danger); }
+	.error { color: var(--color-danger); font-size: 13px; font-weight: 600; }
+	.ok { color: var(--color-accent); font-size: 13px; font-weight: 700; }
+	.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+	.chip-row .chip { min-height: 36px; }
+
+	.frames { display: grid; grid-template-columns: repeat(3, 272px); justify-content: center; gap: 36px 22px; margin-top: 28px; }
+	.device {
+		width: 272px; padding: 8px; border-radius: 40px;
+		background: linear-gradient(165deg, var(--color-bezel), var(--color-bezel-deep));
+		box-shadow: var(--shadow-lg);
+	}
+	.device-night { background: linear-gradient(165deg, var(--color-bezel-night), var(--color-bezel-night-deep)); }
+	.screen { position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; background: var(--color-surface); }
+	.screen .blobs { background: var(--mesh-compact); filter: blur(var(--blob-blur-mobile)); animation: none; }
+	.screen-body { display: flex; flex-direction: column; min-height: 536px; padding: 0 14px 8px; }
+	.screen h3 { font-size: 26px; letter-spacing: -0.04em; line-height: 1.05; }
+	.screen .lede { font-size: 14px; max-width: none; margin: 6px 0 8px; }
+	.status { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 0; font-size: 12px; font-weight: 600; }
+	.sig {
+		width: 16px; height: 11px;
+		background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+		background-size: 3px 5px, 3px 8px, 3px 11px;
+		background-position: 0 100%, 6px 100%, 12px 100%;
+		background-repeat: no-repeat;
+	}
+	.home { align-self: center; width: 104px; height: 4px; border-radius: 4px; background: currentColor; opacity: 0.28; margin-top: auto; margin-bottom: 6px; }
+	.frame figcaption { margin-top: 10px; font-size: 13px; color: var(--color-muted); line-height: 1.4; }
+	.frame figcaption b { display: block; color: var(--color-surface-foreground); font-size: 14px; }
+
+	.sheet { margin-top: 8px; padding: 16px 14px 14px; display: grid; gap: 10px; }
+	.sheet h3 { font-size: 28px; }
+	.or { display: flex; align-items: center; gap: 8px; color: var(--color-muted); font-size: 12px; font-weight: 600; }
+	.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
+	.legal { font-size: 13px; color: var(--color-muted); line-height: 1.45; }
+	.textlink { color: var(--color-primary); font-weight: 700; min-height: 44px; padding: 0; }
+
+	.track { padding: 10px; display: grid; gap: 6px; }
+	.art { position: relative; height: 108px; border-radius: 18px; overflow: hidden; }
+	.art .round { position: absolute; right: 8px; bottom: 8px; width: 44px; height: 44px; z-index: 1; box-shadow: var(--shadow-md); }
+	.art-room {
+		background:
+			radial-gradient(70% 80% at 28% 78%, var(--color-blob-peach), transparent 72%),
+			radial-gradient(60% 70% at 78% 18%, var(--color-blob-lilac), transparent 70%),
+			linear-gradient(160deg, #f4e9ff, #f8d4e2);
+	}
+	.art-room::before {
+		content: ""; position: absolute; inset: -10%;
+		background: radial-gradient(closest-side at 40% 42%, rgb(255 255 255 / 0.75), transparent 68%);
+		filter: blur(6px);
+	}
+	.art-water {
+		background:
+			radial-gradient(55% 45% at 72% 28%, var(--color-blob-blush), transparent 70%),
+			linear-gradient(180deg, #f7d5be 0%, #f4e4d6 46%, #d7f0e6 72%, var(--color-blob-mint) 100%);
+	}
+	.art-water::before {
+		content: ""; position: absolute; left: 0; right: 0; top: 38%; height: 34%;
+		background: linear-gradient(transparent, rgb(255 255 255 / 0.62), transparent);
+		filter: blur(3px);
+	}
+	.track b { font-size: 15px; letter-spacing: -0.02em; }
+	.stack-gap { display: grid; gap: 10px; margin-top: 8px; }
+
+	.bubble { padding: 12px 14px; border-radius: 18px 18px 18px 6px; font-size: 14px; line-height: 1.45; }
+	.glass-orb {
+		width: 132px; height: 132px; margin: 12px auto 4px; border-radius: 50%; position: relative; overflow: hidden;
+		background:
+			radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.95) 0 7%, rgb(255 255 255 / 0) 18%),
+			radial-gradient(circle at 58% 62%, #f7c6de 0%, #d9c8ff 48%, #f4c9a6 78%, #b9a6ee 100%);
+		box-shadow:
+			inset -10px -14px 20px rgb(98 62 150 / 0.28),
+			inset 6px 8px 12px rgb(255 255 255 / 0.72),
+			0 16px 28px rgb(164 120 186 / 0.28);
+	}
+	.glass-orb .ribbon {
+		position: absolute; width: 170%; height: 36%; left: -36%; top: 36%;
+		background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.8), rgb(255 220 236 / 0.2), transparent);
+		transform: rotate(-16deg);
+		filter: blur(2px);
+	}
+	.glass-orb .spec {
+		position: absolute; width: 32%; height: 14%; left: 22%; top: 16%; border-radius: 50%;
+		background: rgb(255 255 255 / 0.92); transform: rotate(-26deg);
+	}
+	.cap { text-align: center; font-size: 13px; font-weight: 600; }
+	.keep { width: 100%; margin-top: 8px; }
+
+	.stat { padding: 14px; display: grid; gap: 8px; margin-top: 8px; }
+	.stat-top, .stat-num, .hold-top, .est-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+	.faces { display: flex; }
+	.faces span, .avatar {
+		width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+		border: 2px solid var(--frost-fallback);
+		font-size: 11px; font-weight: 700; color: var(--color-surface-foreground);
+	}
+	.faces span + span { margin-left: -8px; }
+	.avatar { width: 32px; height: 32px; background: var(--color-blob-lilac); border: 0; font-size: 13px; }
+	.figure { font-size: 32px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+	.delta {
+		display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px;
+		border-radius: var(--radius-full);
+		background: rgb(13 110 88 / 0.12);
+		color: var(--color-accent);
+		font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+	}
+	.bars { display: flex; align-items: flex-end; gap: 6px; height: 56px; margin-top: 4px; }
+	.bars i {
+		flex: 1; display: block; border-radius: 6px 6px 2px 2px;
+		background: linear-gradient(180deg, var(--color-blob-lilac), var(--color-blob-blush));
+	}
+	.dock {
+		display: flex; margin: auto -14px 0;
+		background: var(--frost-fill-strong);
+		border-top: 1px solid var(--color-border);
+	}
+	.dock button {
+		flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+		color: var(--color-muted); font-size: 11px; font-weight: 600;
+	}
+	.dock button::before {
+		content: ""; width: 14px; height: 14px; border: 1.6px solid currentColor; border-radius: 4px;
+	}
+	.dock .is-on { color: var(--color-primary); }
+	.dock .is-on::before { background: currentColor; }
+
+	.screen.night { background: var(--color-night); color: var(--color-night-foreground); }
+	.screen.night .blobs { inset: 0; background: var(--mesh-night); filter: blur(var(--glow-blur)); }
+	.screen.night .grain { opacity: var(--grain-opacity-night); }
+	.screen.night :focus-visible { outline-color: var(--color-glow-amber); }
+	.night .quiet { color: var(--color-night-muted); }
+	.night .frost {
+		background: var(--frost-night);
+		border-color: var(--frost-night-border);
+		box-shadow: var(--shadow-night);
+		color: var(--color-night-foreground);
+	}
+	.plus {
+		width: 44px; height: 44px; border-radius: 14px;
+		display: grid; place-items: center;
+		background: var(--color-glow-amber); color: var(--color-night);
+		font-size: 24px; font-weight: 600; line-height: 1;
+	}
+	.delta-night {
+		display: inline-flex; align-items: center; min-height: 26px; padding: 0 8px;
+		border-radius: var(--radius-full);
+		background: rgb(142 224 194 / 0.16);
+		color: var(--color-night-positive);
+		font-size: 13px; font-weight: 700;
+	}
+	.mark-aure {
+		width: 22px; height: 22px;
+		background: linear-gradient(135deg, var(--color-glow-amber), var(--color-glow-mauve));
+		clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+	}
+	.mark-keel, .mark-nim { width: 22px; height: 22px; border: 2px solid var(--color-night-foreground); border-radius: 50%; }
+	.mark-nim { border-radius: 6px; }
+	.meter { height: 8px; border-radius: 99px; background: rgb(255 255 255 / 0.12); overflow: hidden; }
+	.meter span { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--color-glow-amber), var(--color-glow-mauve)); }
+	.rate {
+		display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center;
+		min-height: 48px; border-top: 1px solid var(--frost-night-border);
+	}
+	.rate small { display: block; }
+
+	.mobile { display: grid; gap: 28px; margin-top: 22px; align-items: start; }
+	.rules { list-style: none; padding: 0; }
+	.rules li { padding: 14px 0; border-bottom: 1px solid var(--color-border); color: var(--color-muted); font-size: 15px; line-height: 1.45; }
+	.rules b { display: block; color: var(--color-surface-foreground); font-size: 16px; margin-bottom: 2px; }
+
+	.compare { display: grid; gap: 18px; margin-top: 22px; }
+	.cmp-off {
+		min-height: 240px; padding: 16px; border-radius: 6px; color: #ffffff;
+		background: linear-gradient(135deg, #7c3aed 0%, #ec4899 46%, #22d3ee 100%);
+		box-shadow: 6px 6px 0 #111111;
+	}
+	.bubbles { display: flex; align-items: flex-end; gap: 5px; }
+	.bubbles i {
+		display: block; width: 26px; height: 26px; border-radius: 50%;
+		background: radial-gradient(circle at 32% 30%, #ffffff, #67e8f9 42%, #2563eb);
+		box-shadow: inset -3px -3px 5px rgb(0 0 0 / 0.25);
+	}
+	.bubbles i:nth-child(2) { width: 16px; height: 16px; }
+	.bubbles i:nth-child(3) { width: 34px; height: 34px; }
+	.bubbles i:nth-child(4) { width: 14px; height: 14px; }
+	.cloud { position: relative; width: 78px; height: 34px; margin: 22px 0 12px; background: #ffffff; border-radius: 20px; }
+	.cloud::before, .cloud::after { content: ""; position: absolute; background: #ffffff; border-radius: 50%; }
+	.cloud::before { width: 30px; height: 30px; left: 12px; top: -16px; }
+	.cloud::after { width: 22px; height: 22px; right: 12px; top: -10px; }
+	.cloud span {
+		position: absolute; left: 24px; top: 10px; width: 4px; height: 4px; background: #111111; border-radius: 50%;
+		box-shadow: 16px 0 0 #111111;
+	}
+	.cloud span::after {
+		content: ""; position: absolute; left: 2px; top: 8px; width: 16px; height: 8px;
+		border: 2px solid #111111; border-top: 0; border-radius: 0 0 12px 12px;
+	}
+	.cmp-off strong { display: block; font-size: 13px; font-weight: 500; }
+	.cmp-on { min-height: 240px; border-radius: var(--radius-xl); }
+	.on-card { margin: 40px 18px; padding: 18px; display: grid; gap: 8px; justify-items: start; }
+	.on-card p { color: var(--color-muted); font-size: 14px; }
+	.note { margin-top: 10px; font-size: 14px; line-height: 1.45; }
+	footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 13px; }
+
+	@media (min-width: 720px) {
+		.swatches { grid-template-columns: repeat(5, 1fr); }
+		.tokens { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+		.fields { grid-template-columns: 1fr 1fr; }
+		.compare { grid-template-columns: 1fr 1fr; }
+	}
+	@media (min-width: 860px) {
+		.split, .mobile { grid-template-columns: 1.05fr 0.95fr; }
+	}
+	@media (max-width: 880px) {
+		.frames { grid-template-columns: 272px; }
+	}
+	@media (max-width: 859px) {
+		.cover .blobs { background: var(--mesh-compact); filter: blur(var(--blob-blur-mobile)); }
+		.stage { grid-template-columns: 1fr; padding: 32px 20px 56px; }
+		.actions { flex-direction: column; }
+		.actions .pill { width: 100%; }
+		.player { max-width: 440px; }
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.lift:hover { box-shadow: var(--shadow-lg); }
+	}
+	@media (prefers-reduced-motion: reduce), (update: slow) {
+		.blobs, .breath { animation: none; }
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		.frost, .pill-quiet { background: var(--frost-fallback); backdrop-filter: none; -webkit-backdrop-filter: none; }
+		.night .frost { background: var(--frost-night-fallback); }
+	}
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		.frost, .pill-quiet { background: var(--frost-fallback); }
+		.night .frost { background: var(--frost-night-fallback); }
+	}
+	@media (forced-colors: active) {
+		.frost, .pill, .breath, .glass-orb, .device { forced-color-adjust: auto; border: 1px solid CanvasText; }
+	}
+
+	@keyframes drift {
+		from { transform: translate3d(0, 0, 0) scale(1); }
+		to { transform: translate3d(-2.5%, 1.6%, 0) scale(1.05); }
+	}
+	@keyframes breathe {
+		0%, 100% { transform: scale(1); }
+		50% { transform: scale(1.045); }
+	}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="g1" viewBox="0 0 24 24"><path fill="currentColor" d="M15.2 4.8 7 12l8.2 7.2-1.4 1.6L4 12l9.8-8.8z"/></symbol><symbol id="g2" viewBox="0 0 120 32"><path d="M2 18 C16 18 18 6 32 6 S48 28 64 16 80 4 96 14 110 22 118 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol><symbol id="g3" viewBox="0 0 160 32"><g fill="currentColor"><rect x="0" y="12" width="3" height="8" rx="1.5"/><rect x="8" y="9" width="3" height="14" rx="1.5"/><rect x="16" y="11" width="3" height="10" rx="1.5"/><rect x="24" y="6" width="3" height="20" rx="1.5"/><rect x="32" y="10" width="3" height="12" rx="1.5"/><rect x="40" y="3" width="3" height="26" rx="1.5"/><rect x="48" y="8" width="3" height="16" rx="1.5"/><rect x="56" y="5" width="3" height="22" rx="1.5"/><rect x="64" y="10.5" width="3" height="11" rx="1.5"/><rect x="72" y="7" width="3" height="18" rx="1.5"/><rect x="80" y="2" width="3" height="28" rx="1.5"/><rect x="88" y="9" width="3" height="14" rx="1.5"/><rect x="96" y="6" width="3" height="20" rx="1.5"/><rect x="104" y="11.5" width="3" height="9" rx="1.5"/><rect x="112" y="4" width="3" height="24" rx="1.5"/><rect x="120" y="9.5" width="3" height="13" rx="1.5"/><rect x="128" y="7.5" width="3" height="17" rx="1.5"/><rect x="136" y="3" width="3" height="26" rx="1.5"/><rect x="144" y="10" width="3" height="12" rx="1.5"/><rect x="152" y="12" width="3" height="8" rx="1.5"/></g></symbol><symbol id="g4" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></symbol></defs></svg>
+<header class="cover field">
+	<div class="blobs" aria-hidden="true"></div>
+	<div class="grain" aria-hidden="true"></div>
+	<div class="fade" aria-hidden="true"></div>
+	<div class="stage">
+		<div>
+			<p class="mark"><i aria-hidden="true"></i>Mira</p>
+			<p class="eyebrow">Session 04 · Hale</p>
+			<h1>Hold the glow</h1>
+			<p class="lede">Four counts in, six counts out. The field keeps the time so the room can stay quiet.</p>
+			<div class="actions">
+				<button class="pill" type="button">Resume</button>
+				<button class="pill pill-quiet" type="button">Later</button>
+			</div>
+			<ul class="facts">
+				<li>8:00</li>
+				<li>Unguided</li>
+				<li>No music</li>
+			</ul>
+		</div>
+		<article class="player frost lift">
+			<div class="navline">
+				<button class="iconbtn" type="button" aria-label="Back">
+					<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#g1"/></svg>
+				</button>
+				<b>Hale</b>
+				<span class="chip">Low</span>
+			</div>
+			<div class="breath" aria-hidden="true">
+				<svg viewBox="0 0 120 32"><use href="#g2"/></svg>
+			</div>
+			<p class="player-kicker">Paused · room tone</p>
+			<div class="transport">
+				<span class="num">2:14</span>
+				<svg class="wave" viewBox="0 0 160 32" aria-hidden="true"><use href="#g3"/></svg>
+				<span class="num">8:00</span>
+			</div>
+			<div class="controls">
+				<button class="round" type="button" aria-label="Shorter">
+					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.5 5.5 8 12l7.5 6.5z"/></svg>
+				</button>
+				<button class="round play" type="button" aria-label="Resume session">
+					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="#g4"/></svg>
+				</button>
+				<button class="round" type="button" aria-label="Longer">
+					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8.5 5.5 16 12l-7.5 6.5z"/></svg>
+				</button>
+			</div>
+		</article>
+	</div>
+</header>
+
+<main class="wrap">
+	<section class="section">
+		<p class="kicker">01 — The field</p>
+		<h2>Four pools, one ink</h2>
+		<p class="intro">Blush, lilac, peach, and mint are background only. Lilac is the darkest pool. Ink can sit on it. Muted, iris, and green cannot — those words live on frost or on flat porcelain.</p>
+		<ul class="swatches">
+			<li><i style="background:var(--color-surface);border:1px solid var(--color-border)"></i><b>surface</b><span>Porcelain ground</span></li>
+			<li><i style="background:var(--color-surface-foreground)"></i><b>ink</b><span>Type on the field</span></li>
+			<li><i style="background:var(--color-primary)"></i><b>primary</b><span>Iris pill only</span></li>
+			<li><i style="background:var(--color-accent)"></i><b>accent</b><span>A saved delta</span></li>
+			<li><i style="background:var(--color-blob-blush)"></i><b>blush</b><span>Pool</span></li>
+			<li><i style="background:var(--color-blob-lilac)"></i><b>lilac</b><span>Darkest pool</span></li>
+			<li><i style="background:var(--color-blob-peach)"></i><b>peach</b><span>Pool</span></li>
+			<li><i style="background:var(--color-blob-mint)"></i><b>mint</b><span>Pool</span></li>
+			<li><i style="background:var(--color-night)"></i><b>night</b><span>A second field</span></li>
+			<li><i style="background:linear-gradient(var(--color-glow-amber),var(--color-glow-mauve))"></i><b>glow</b><span>Night, from below</span></li>
+		</ul>
+	</section>
+
+	<section class="section">
+		<p class="kicker">02 — Frost and grain</p>
+		<h2>Blur once, then a still image</h2>
+		<p class="intro">The pools are one blurred layer. Each card takes a single backdrop blur. Grain is a tiled image at low opacity, never a live filter on the type. The static mesh is the design; drift is optional.</p>
+		<div class="split">
+			<div class="field sample">
+				<div class="blobs" aria-hidden="true"></div>
+				<div class="grain" aria-hidden="true"></div>
+				<div class="sample-card frost">
+					<b>Frost holds the ink</b>
+					<p class="quiet">70% porcelain, 22px blur, grain over the field.</p>
+				</div>
+			</div>
+			<dl class="tokens">
+				<div><dt>Pool blur</dt><dd>72px · 40px on a phone</dd></div>
+				<div><dt>Frost blur</dt><dd>22px · 14px on a phone</dd></div>
+				<div><dt>Frost fill</dt><dd>70% porcelain</dd></div>
+				<div><dt>Night frost</dt><dd>76% near-black</dd></div>
+				<div><dt>Grain</dt><dd>0.28 · 0.50 at night</dd></div>
+				<div><dt>Glow blur</dt><dd>48px, bottom only</dd></div>
+				<div><dt>Phone mesh</dt><dd>Blush and lilac</dd></div>
+				<div><dt>Fallback</dt><dd>Opaque porcelain</dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="section">
+		<p class="kicker">03 — Controls</p>
+		<h2>Pills, fields, and the quiet states</h2>
+		<p class="intro">One iris action. A frost quiet action. Disabled is a solid hem, not a faded iris. Typed text sits on raised porcelain, never on frost. Focus is an iris ring.</p>
+		<div class="field studio">
+			<div class="blobs" aria-hidden="true"></div>
+			<div class="grain" aria-hidden="true"></div>
+			<div class="studio-card frost">
+				<div class="actions">
+					<button class="pill" type="button">Resume</button>
+					<button class="pill pill-quiet" type="button">Later</button>
+					<button class="pill" type="button" disabled>Holding…</button>
+					<button class="pill pill-danger" type="button">Remove</button>
+				</div>
+				<div class="chip-row">
+					<span class="chip chip-on">Sales</span>
+					<span class="chip">Notes</span>
+					<span class="ok">Saved</span>
+				</div>
+				<div class="fields">
+					<label class="lbl">Email
+						<input class="inset" type="email" value="ada@field" aria-invalid="true">
+						<span class="error">That address is missing a dot.</span>
+					</label>
+					<label class="lbl">Full name
+						<input class="inset" type="text" value="Ada Vale">
+					</label>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<p class="kicker">04 — Six frames</p>
+		<h2>The same field, held to a phone</h2>
+		<p class="intro">Breath, listening, a still picture, an account, a light tally, and one night ledger. Pools move. The hues do not. Night is the only screen with a glow.</p>
+		<div class="frames">
+			<figure class="frame">
+				<div class="device">
+					<div class="screen field">
+						<div class="blobs" aria-hidden="true"></div>
+						<div class="grain" aria-hidden="true"></div>
+						<div class="screen-body">
+							<div class="status"><span>7:05</span><span class="sig" aria-hidden="true"></span></div>
+							<div class="navline">
+								<button class="iconbtn" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#g1"/></svg></button>
+								<b>Hale</b>
+								<span class="chip">Low</span>
+							</div>
+							<h3>Hold the glow</h3>
+							<p class="lede">Four in, six out.</p>
+							<div class="breath sm" aria-hidden="true"><svg viewBox="0 0 120 32"><use href="#g2"/></svg></div>
+							<div class="transport">
+								<span class="num">2:14</span>
+								<svg class="wave" viewBox="0 0 160 32" aria-hidden="true"><use href="#g3"/></svg>
+								<span class="num">8:00</span>
+							</div>
+							<div class="actions stack" style="margin-top:12px">
+								<button class="pill" type="button">Resume</button>
+								<button class="pill pill-quiet" type="button">Later</button>
+							</div>
+							<span class="home" aria-hidden="true"></span>
+						</div>
+					</div>
+				</div>
+				<figcaption><b>Breath</b>Hale, paused on the pale field.</figcaption>
+			</figure>
+
+			<figure class="frame">
+				<div class="device">
+					<div class="screen field">
+						<div class="blobs" style="background:radial-gradient(58% 48% at 80% 0%, var(--color-blob-lilac) 0%, transparent 70%), radial-gradient(62% 50% at 12% 108%, var(--color-blob-peach) 0%, transparent 70%)" aria-hidden="true"></div>
+						<div class="grain" aria-hidden="true"></div>
+						<div class="screen-body">
+							<div class="status"><span>9:41</span><span class="sig" aria-hidden="true"></span></div>
+							<h3 style="margin-top:12px">New &amp; near</h3>
+							<p class="lede">Two rooms. No rush.</p>
+							<div class="stack-gap">
+								<article class="track frost">
+									<div class="art art-room">
+										<button class="round" type="button" aria-label="Play Paper room"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#g4"/></svg></button>
+									</div>
+									<b>Paper room</b>
+									<span class="quiet">Lark</span>
+								</article>
+								<article class="track frost">
+									<div class="art art-water">
+										<button class="round" type="button" aria-label="Play Open water"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#g4"/></svg></button>
+									</div>
+									<b>Open water</b>
+									<span class="quiet">Silt</span>
+								</article>
+							</div>
+							<span class="home" aria-hidden="true"></span>
+						</div>
+					</div>
+				</div>
+				<figcaption><b>Listening</b>Sibling cards, field between them.</figcaption>
+			</figure>
+
+			<figure class="frame">
+				<div class="device">
+					<div class="screen field">
+						<div class="blobs" style="background:radial-gradient(70% 55% at 50% 80%, var(--color-blob-blush) 0%, transparent 70%), radial-gradient(55% 45% at 0% 8%, var(--color-blob-mint) 0%, transparent 68%)" aria-hidden="true"></div>
+						<div class="grain" aria-hidden="true"></div>
+						<div class="screen-body">
+							<div class="status"><span>11:18</span><span class="sig" aria-hidden="true"></span></div>
+							<div class="navline"><b>Picture</b><span class="quiet">Still</span></div>
+							<p class="bubble frost">A glass orb on a bright table. No sky, no weather.</p>
+							<div class="glass-orb" aria-hidden="true"><span class="ribbon"></span><span class="spec"></span></div>
+							<p class="cap">Kept · one object</p>
+							<button class="pill keep" type="button">Keep this frame</button>
+							<label class="ask lbl"><span class="quiet">Prompt</span>
+								<input class="inset" type="text" placeholder="Describe a still object">
+							</label>
+							<span class="home" aria-hidden="true"></span>
+						</div>
+					</div>
+				</div>
+				<figcaption><b>Picture</b>One glass orb. Not a cluster.</figcaption>
+			</figure>
+
+			<figure class="frame">
+				<div class="device">
+					<div class="screen field">
+						<div class="blobs" style="background:radial-gradient(70% 52% at 120% -10%, var(--color-blob-lilac) 0%, transparent 72%)" aria-hidden="true"></div>
+						<div class="grain" aria-hidden="true"></div>
+						<div class="screen-body">
+							<div class="status"><span>10:06</span><span class="sig" aria-hidden="true"></span></div>
+							<div class="sheet frost">
+								<h3>Start a field</h3>
+								<p class="quiet">A quiet account. No feed.</p>
+								<label class="lbl">Full name<input class="inset" type="text" placeholder="Ada Vale" autocomplete="name"></label>
+								<label class="lbl">Email<input class="inset" type="email" placeholder="ada@field.test" autocomplete="email"></label>
+								<label class="lbl">Password<input class="inset" type="password" placeholder="10+ characters" autocomplete="new-password"></label>
+								<button class="pill" type="button">Create account</button>
+								<p class="or">or</p>
+								<button class="pill pill-quiet" type="button">Continue with a passkey</button>
+								<p class="legal">Already here. <button class="textlink" type="button">Enter</button></p>
+							</div>
+							<span class="home" aria-hidden="true"></span>
+						</div>
+					</div>
+				</div>
+				<figcaption><b>Account</b>Solid fields inside one sheet.</figcaption>
+			</figure>
+
+			<figure class="frame">
+				<div class="device">
+					<div class="screen field">
+						<div class="blobs" style="background:radial-gradient(64% 50% at -8% 112%, var(--color-blob-mint) 0%, transparent 70%), radial-gradient(60% 48% at 112% -6%, var(--color-blob-peach) 0%, transparent 68%)" aria-hidden="true"></div>
+						<div class="grain" aria-hidden="true"></div>
+						<div class="screen-body">
+							<div class="status"><span>8:12</span><span class="sig" aria-hidden="true"></span></div>
+							<div class="navline"><b>Your field</b><span class="avatar" aria-hidden="true">Y</span></div>
+							<div class="chip-row">
+								<button class="chip chip-on" type="button">Sales</button>
+								<button class="chip" type="button">Notes</button>
+							</div>
+							<article class="stat frost">
+								<div class="stat-top">
+									<span class="faces" aria-hidden="true"><span style="background:var(--color-blob-blush)">A</span><span style="background:var(--color-blob-lilac)">M</span><span style="background:var(--color-blob-mint)">R</span></span>
+									<span class="quiet">Updated just now</span>
+								</div>
+								<b>Field sales</b>
+								<div class="stat-num"><span class="figure">10,786</span><span class="delta">+8%</span></div>
+								<p class="quiet">No notes yet</p>
+								<div class="bars" aria-hidden="true"><i style="height:46%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:88%"></i><i style="height:54%"></i><i style="height:76%"></i><i style="height:62%"></i></div>
+							</article>
+							<nav class="dock" aria-label="Field">
+								<button class="is-on" type="button">Field</button>
+								<button type="button">Notes</button>
+								<button type="button">You</button>
+							</nav>
+							<span class="home" aria-hidden="true"></span>
+						</div>
+					</div>
+				</div>
+				<figcaption><b>Tally</b>One figure, an empty notes line.</figcaption>
+			</figure>
+
+			<figure class="frame">
+				<div class="device device-night">
+					<div class="screen field night">
+						<div class="blobs" aria-hidden="true"></div>
+						<div class="grain" aria-hidden="true"></div>
+						<div class="screen-body">
+							<div class="status"><span>4:20</span><span class="sig" aria-hidden="true"></span></div>
+							<div class="navline">
+								<button class="iconbtn" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#g1"/></svg></button>
+								<b>Holdings</b>
+								<span class="quiet">Night</span>
+							</div>
+							<article class="sheet frost">
+								<div class="hold-top">
+									<span class="mark-aure" aria-hidden="true"></span>
+									<button class="plus" type="button" aria-label="Add a holding">+</button>
+								</div>
+								<p class="quiet">Aure · AUR</p>
+								<p class="figure">$2,480.20</p>
+								<p><span class="delta-night">+9.4%</span></p>
+								<div class="est-row"><span class="quiet">Estimate</span><b class="num">$186.40</b></div>
+								<div class="meter" aria-hidden="true"><span></span></div>
+								<p class="quiet">Marks today · 12 Nov</p>
+								<div class="rate"><span class="mark-keel" aria-hidden="true"></span><span><b>Keel</b><small class="quiet">KEL</small></span><b class="num">$4.18</b></div>
+								<div class="rate"><span class="mark-nim" aria-hidden="true"></span><span><b>Nim</b><small class="quiet">NIM</small></span><b class="num">$18.06</b></div>
+							</article>
+							<span class="home" aria-hidden="true"></span>
+						</div>
+					</div>
+				</div>
+				<figcaption><b>Night ledger</b>One warm glow, from the bottom.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="section">
+		<p class="kicker">05 — The phone</p>
+		<h2>What changes under 860px</h2>
+		<p class="intro">The session is the same object. The columns stack, two pools drop out, and the blur radii step down. Touch keeps the focus ring and loses the hover lift.</p>
+		<div class="mobile">
+			<div class="device">
+				<div class="screen field">
+					<div class="blobs" aria-hidden="true"></div>
+					<div class="grain" aria-hidden="true"></div>
+					<div class="screen-body">
+						<div class="status"><span>7:05</span><span class="sig" aria-hidden="true"></span></div>
+						<p class="mark" style="margin-top:8px"><i aria-hidden="true"></i>Mira</p>
+						<p class="eyebrow" style="margin-top:10px">Session 04 · Hale</p>
+						<h3>Hold the glow</h3>
+						<p class="lede">Four counts in, six counts out.</p>
+						<div class="actions stack">
+							<button class="pill" type="button">Resume</button>
+							<button class="pill pill-quiet" type="button">Later</button>
+						</div>
+						<div class="breath sm" aria-hidden="true" style="margin-top:12px"><svg viewBox="0 0 120 32"><use href="#g2"/></svg></div>
+						<div class="transport">
+							<span class="num">2:14</span>
+							<svg class="wave" viewBox="0 0 160 32" aria-hidden="true"><use href="#g3"/></svg>
+							<span class="num">8:00</span>
+						</div>
+						<span class="home" aria-hidden="true"></span>
+					</div>
+				</div>
+			</div>
+			<ul class="rules">
+				<li><b>Stack at 860px</b>Headline first, player after it. The two pills become full width, quiet under iris. Nothing becomes a drawer.</li>
+				<li><b>Two pools, not four</b>Blush and lilac stay. Peach and mint drop so the blurred area shrinks with the screen.</li>
+				<li><b>Blur steps down</b>Pools 72px to 40px. Frost 22px to 14px. The radii are tokens, not a guess on the device.</li>
+				<li><b>Display 76 to 44</b>It stays bold ink. It does not pick up a shadow to fake contrast against a pool.</li>
+				<li><b>Targets stay 44px</b>Pills, transport, and the keep button do not shrink. Metadata chips may sit at 36px.</li>
+				<li><b>Hover leaves</b>The shadow lift is for a fine pointer only. Press scales to 0.98. The focus ring stays.</li>
+				<li><b>Grain is the same tile</b>Opacity does not jump on a phone. It is an image, so it costs the same at both sizes.</li>
+				<li><b>Inset 20px</b>The bezel radius belongs to the device. Cards inside stay at the xl radius.</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section">
+		<p class="kicker">06 — Off-style</p>
+		<h2>A forecast is a different object</h2>
+		<p class="intro">The left side is the look this system refuses: an acid blend, small white type on the raw mix, glossy bubbles, and a cloud with a face. The right side is the field.</p>
+		<div class="compare">
+			<figure>
+				<div class="cmp-off">
+					<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+					<div class="cloud" aria-hidden="true"><span></span></div>
+					<strong>Sunny! +24°</strong>
+				</div>
+				<figcaption class="note">Off. Acid gradient, type on the raw blend, bubbles, a smiling cloud.</figcaption>
+			</figure>
+			<figure>
+				<div class="cmp-on field">
+					<div class="blobs" aria-hidden="true"></div>
+					<div class="grain" aria-hidden="true"></div>
+					<div class="on-card frost">
+						<b>Hold the glow</b>
+						<p>Ink on milky frost. Two pools, grain, one iris pill.</p>
+						<button class="pill" type="button">Resume</button>
+					</div>
+				</div>
+				<figcaption class="note">On. Porcelain pools, frost under the words, no weather.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<footer>
+		<p>Mira is the worked example. Pools, frost, and grain are the system. The six frames are the surfaces.</p>
+	</footer>
+</main>
+</body>
+</html>
